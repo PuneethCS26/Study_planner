@@ -24,6 +24,9 @@ else:
 with app.app_context():
     db.create_all()
 
+# Export the app for Vercel
+app = app
+
 # Vercel serverless function handler
 def handler(request):
     return app(request.environ, lambda status, headers: None)
